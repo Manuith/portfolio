@@ -1,0 +1,2 @@
+Captured from https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css
+License: MIT (Devicon font); individual brand marks belong to their owners.

@@ -1,0 +1,60 @@
+{
+  "source": "https://manuith.github.io/my-portfolio/",
+  "capturedAt": "2026-11-19",
+  "assets": [
+    {
+      "path": "assets/documents/Manith_Chhun_resumeEN.pdf",
+      "url": "https://manuith.github.io/my-portfolio/assets/documents/Manith_Chhun_resumeEN.pdf",
+      "bytes": 90750,
+      "gitBlobSha": "8f3f84b57bfd16a4a7f5525fa63a827d420bd56c"
+    },
+    {
+      "path": "assets/documents/Manith_Chhun_resumeFR.pdf",
+      "url": "https://manuith.github.io/my-portfolio/assets/documents/Manith_Chhun_resumeFR.pdf",
+      "bytes": 94056,
+      "gitBlobSha": "39b9cdfb6d64c1145472a0ec227a3a926d1a0917"
+    },
+    {
+      "path": "assets/images/projects/FABRIK.png",
+      "url": "https://manuith.github.io/my-portfolio/assets/images/projects/FABRIK.png",
+      "bytes": 20918,
+      "gitBlobSha": "8cdb47a0d7e07f0e1a497f1d44ca0adf4f3a673b"
+    },
+    {
+      "path": "assets/images/projects/LTSpice_circuit.png",
+      "url": "https://manuith.github.io/my-portfolio/assets/images/projects/LTSpice_circuit.png",
+      "bytes": 18772,
+      "gitBlobSha": "38536c67e1d7366611a66f7d47853cfc7856639c"
+    },
+    {
+      "path": "assets/images/projects/arduino-v1.jpg",
+      "url": "https://manuith.github.io/my-portfolio/assets/images/projects/arduino-v1.jpg",
+      "bytes": 711144,
+      "gitBlobSha": "cea2cafa0cfbbb00d5879a61b9f46bfe5eab0184"
+    },
+    {
+      "path": "assets/images/projects/character_playground.png",
+      "url": "https://manuith.github.io/my-portfolio/assets/images/projects/character_playground.png",
+      "bytes": 176166,
+      "gitBlobSha": "b51f911d6766c96dcb4a7275b9fab4086783a109"
+    },
+    {
+      "path": "assets/images/projects/oscilloscope.jpeg",
+      "url": "https://manuith.github.io/my-portfolio/assets/images/projects/oscilloscope.jpeg",
+      "bytes": 71230,
+      "gitBlobSha": "3924b8d17c3a3c74b9ad8dc3ae1fe5d1e8ab75b4"
+    },
+    {
+      "path": "assets/images/projects/state_machine.png",
+      "url": "https://manuith.github.io/my-portfolio/assets/images/projects/state_machine.png",
+      "bytes": 22846,
+      "gitBlobSha": "c1f3a76e89e4a9d9bc061393c6121d6e8605dacf"
+    },
+    {
+      "path": "assets/images/projects/tinkercad-v1.png",
+      "url": "https://manuith.github.io/my-portfolio/assets/images/projects/tinkercad-v1.png",
+      "bytes": 140330,
+      "gitBlobSha": "7d838a8f2fd316bb62ffcffb51d47a76bc9b961e"
+    }
+  ]
+}

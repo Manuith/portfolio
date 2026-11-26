@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Portfolio: dev",
+      "type": "shell",
+      "command": "rtk",
+      "args": ["proxy", "npm", "run", "dev", "--", "--host", "127.0.0.1"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Portfolio: check",
+      "type": "shell",
+      "command": "rtk",
+      "args": ["proxy", "npm", "run", "check"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Portfolio: preview",
+      "type": "shell",
+      "command": "rtk",
+      "args": ["proxy", "npm", "run", "preview", "--", "--host", "127.0.0.1"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

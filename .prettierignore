@@ -1,0 +1,7 @@
+node_modules/
+dist/
+package-lock.json
+docs/research/legacy-portfolio-content.json
+docs/research/legacy-portfolio-assets.json
+docs/research/original-site/
+public/assets/devicon/

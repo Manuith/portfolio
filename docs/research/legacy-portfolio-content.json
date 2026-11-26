@@ -1,0 +1,200 @@
+{
+  "source": "https://manuith.github.io/my-portfolio/",
+  "capturedAt": "2026-11-19",
+  "sourceRepository": "https://github.com/Manuith/my-portfolio",
+  "projects": [
+    {
+      "slug": "mini-wind-energy-harvester",
+      "name": "Mini Wind Energy Harvester",
+      "role": "Prototype Series",
+      "imageLabel": "Generator Monitoring System",
+      "status": "Progress",
+      "stack": [
+        "Arduino",
+        "Python",
+        "Excel",
+        "Energy Systems"
+      ],
+      "variants": [
+        {
+          "name": "Prototype V1",
+          "role": "Prototype V1",
+          "imageLabel": "Generator Monitoring System",
+          "images": [
+            {
+              "label": "TinkerCAD Prototype Layout",
+              "note": "Prototype wiring layout for the brushed DC generator monitoring system.",
+              "src": "assets/images/projects/tinkercad-v1.png",
+              "fitClass": "project-image-media--schematic"
+            },
+            {
+              "label": "Arduino Prototype Build",
+              "note": "Physical Arduino and breadboard test setup used during early load-testing experiments.",
+              "src": "assets/images/projects/arduino-v1.jpg",
+              "fitClass": "project-image-media--photo"
+            }
+          ],
+          "summary": "Built a small-scale wind energy harvesting prototype using a brushed DC motor as a generator and an Arduino-based monitoring system. This version focused on learning how small generator systems behave under different electrical loads through safe measurement, resistive testing, and hands-on iteration before moving toward larger brushless systems.",
+          "highlights": [
+            "Used a brushed DC motor as a small generator to study output behavior under changing resistive loads.",
+            "Implemented a voltage divider and Arduino ADC monitoring to safely capture voltage, current, and power-related data.",
+            "Used LEDs as quick visual indicators during testing to observe load-driven changes in generator behavior.",
+            "Built this version as a hands-on learning step before progressing toward larger brushless generator systems."
+          ]
+        },
+        {
+          "name": "Prototype V2",
+          "role": "Prototype V2",
+          "imageLabel": "Upgraded System",
+          "images": [
+            {
+              "label": "Prototype V2 Build",
+              "note": "V2 Prototype",
+              "fitClass": "project-image-media--photo"
+            },
+            {
+              "label": "Prototype V2 Schematic",
+              "note": "Prototype V2 schematic",
+              "fitClass": "project-image-media--schematic"
+            }
+          ],
+          "summary": "Changes for V2, what changed from V1, and how the upgraded design improved testing, measurement, or power capture.",
+          "highlights": [
+            "List the major hardware or circuit changes introduced in Prototype V2.",
+            "Explain the updated measurement or data acquisition process used in this version.",
+            "Compare Prototype V2 performance, stability, or output against Prototype V1.",
+            "Summarize what this version taught me and what the next iteration should improve."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dream-game-rpg",
+      "name": "Dream Game RPG",
+      "role": "Team Project",
+      "imageLabel": "Gameplay Scene",
+      "status": "Completed",
+      "images": [
+        {
+          "label": "Gameplay Scene",
+          "note": "Main Unity gameplay and character playground view.",
+          "src": "assets/images/projects/character_playground.png",
+          "fitClass": "project-image-media--photo"
+        },
+        {
+          "label": "Procedural Motion",
+          "note": "Inverse kinematics arm simulation and procedural animation logic.",
+          "src": "assets/images/projects/FABRIK.png",
+          "fitClass": "project-image-media--schematic"
+        },
+        {
+          "label": "Combat System",
+          "note": "State machine and gameplay interaction logic.",
+          "src": "assets/images/projects/state_machine.png",
+          "fitClass": "project-image-media--schematic"
+        }
+      ],
+      "summary": "Collaborated on a Unity game prototype, contributing gameplay systems, procedural movement logic, and real-time combat behavior.",
+      "stack": [
+        "Unity",
+        "C#",
+        "Animation",
+        "Gameplay"
+      ],
+      "highlights": [
+        "Vector-based inverse kinematics arm simulation.",
+        "Animation systems for procedural limb control.",
+        "Collision-based combat mechanics and hit detection."
+      ]
+    },
+    {
+      "slug": "ee-lab-simulation",
+      "name": "EE Lab & Simulation",
+      "role": "Simulation",
+      "imageLabel": "LTspice Analysis",
+      "status": "Completed",
+      "images": [
+        {
+          "label": "LTspice Circuit",
+          "note": "Circuit simulation schematic used for EE lab analysis.",
+          "src": "assets/images/projects/LTSpice_circuit.png",
+          "fitClass": "project-image-media--schematic"
+        },
+        {
+          "label": "Oscilloscope Result",
+          "note": "Measured waveform captured during circuit validation.",
+          "src": "assets/images/projects/oscilloscope.jpeg",
+          "fitClass": "project-image-media--photo"
+        }
+      ],
+      "summary": "Simulated and analyzed circuits involving resistors, capacitors, inductors, op-amps, AC sources, and transient behavior using LTspice and core circuit analysis methods.",
+      "stack": [
+        "LTSpice",
+        "Circuit Analysis",
+        "Ac Circuits",
+        "Op-Amps"
+      ],
+      "highlights": [
+        "KCL, KVL, Thevenin/Norton equivalents, impedance analysis, and phasors.",
+        "Interpretation of voltage, current, gain, and frequency response.",
+        "Comparison of theory, simulation, and measurement behavior."
+      ]
+    }
+  ],
+  "sections": {
+    "root": {
+      "title": "ME",
+      "subtitle": "Intro & How To Start",
+      "content": "<p class=\"panel-body\" style=\"margin-bottom: 20px;\">\n                        I'm an Electrical Engineering student with a background in computer science. I've worked on a Unity/C# project, and I'm currently building projects with Arduino and electronic circuits.\n                        I'm interested in power/energy systems and automation. Recently, I've also become interested in embedded systems and electronics. I enjoy building things that combine hardware and software, and I like understanding how real systems work through hands-on projects. \n                            </p>"
+    },
+    "home": {
+      "title": "Intro",
+      "subtitle": "Introduction",
+      "content": "<p class=\"panel-body\" style=\"margin-bottom: 20px;\">Hi, welcome to my portfolio website, use the nodes to navigate through areas of me.\n                <br><b>NOTE:</b> This is early version, it is still in experimental phase.</p>"
+    },
+    "projects": {
+      "title": "Projects",
+      "subtitle": "Selected Work",
+      "content": ""
+    },
+    "about": {
+      "title": "Education",
+      "subtitle": "Academic Timeline",
+      "content": "\n                    <div class=\"education-timeline\">\n                        <div class=\"education-item\">\n                            <div class=\"education-dot\"></div>\n                            <div class=\"education-content\">\n                                <div class=\"education-period\">2025 - Present</div>\n                                <div class=\"education-school\">Concordia University</div>\n                                <div class=\"education-degree\">Electrical Engineering (Co-op)</div>\n                            </div>\n                        </div>\n                        <div class=\"education-item\">\n                            <div class=\"education-dot\"></div>\n                            <div class=\"education-content\">\n                                <div class=\"education-period\">2023 - 2025</div>\n                                <div class=\"education-school\">Collège Lionel-Groulx</div>\n                                <div class=\"education-degree\">DEC in Computer Science and Mathematics</div>\n                            </div>\n                        </div>\n                "
+    },
+    "skills": {
+      "title": "Skills",
+      "subtitle": "Technical Expertise",
+      "content": "\n                    <div class=\"skills-showcase\">\n                        <div class=\"skills-intro panel-body\">\n                            Programming, tooling, and electrical foundations that support my work across engineering analysis, automation, simulation, and hardware-software integration.\n                        </div>\n\n                        <div class=\"skills-grid\">\n                            <section class=\"skills-card\">\n                                <div class=\"skills-card-header\">\n                                    <div class=\"skills-card-title\">Programming</div>\n                                    <div class=\"skills-card-meta\">Core Languages</div>\n                                </div>\n                                <div class=\"skills-chip-row\">\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--python\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path class=\"python-blue\" d=\"M12 2c-4 0-4.8 1.7-4.8 1.7v3.8H12v1.1H5.3S2 8.2 2 13.4c0 5.1 2.9 4.9 2.9 4.9h1.7v-2.4s-.1-2.9 2.8-2.9h4.8s2.7 0 2.7-2.6V4.7S17.4 2 12 2Z\"/><path class=\"python-yellow\" d=\"M12 22c4 0 4.8-1.7 4.8-1.7v-3.8H12v-1.1h6.7s3.3.4 3.3-4.8c0-5.1-2.9-4.9-2.9-4.9h-1.7v2.4s.1 2.9-2.8 2.9H9.8s-2.7 0-2.7 2.6v5.7S6.6 22 12 22Z\"/><circle cx=\"9\" cy=\"5\" r=\"1\"/><circle cx=\"15\" cy=\"19\" r=\"1\"/></svg></span><span class=\"skills-chip-label\">Python</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--cpp\" aria-hidden=\"true\"><i class=\"devicon-cplusplus-plain colored\"></i></span><span class=\"skills-chip-label\">C++</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--csharp\" aria-hidden=\"true\"><i class=\"devicon-csharp-plain colored\"></i></span><span class=\"skills-chip-label\">C#</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--matlab\" aria-hidden=\"true\"><i class=\"devicon-matlab-plain colored\"></i></span><span class=\"skills-chip-label\">Matlab</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--javascript\" aria-hidden=\"true\"><i class=\"devicon-javascript-plain colored\"></i></span><span class=\"skills-chip-label\">JavaScript</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--stack skills-chip-icon--htmlcss\" aria-hidden=\"true\"><i class=\"devicon-html5-plain colored\"></i><i class=\"devicon-css3-plain colored\"></i></span><span class=\"skills-chip-label\">Html/CSS</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--git\" aria-hidden=\"true\"><i class=\"devicon-git-plain colored\"></i></span><span class=\"skills-chip-label\">Git</span></span>\n                                </div>\n                            </section>\n\n                            <section class=\"skills-card\">\n                                <div class=\"skills-card-header\">\n                                    <div class=\"skills-card-title\">Frameworks & Tools</div>\n                                    <div class=\"skills-card-meta\">Build Stack</div>\n                                </div>\n                                <div class=\"skills-chip-row\">\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--node\" aria-hidden=\"true\"><i class=\"devicon-nodejs-plain colored\"></i></span><span class=\"skills-chip-label\">Node.js</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--react\" aria-hidden=\"true\"><i class=\"devicon-react-original colored\"></i></span><span class=\"skills-chip-label\">React</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--api\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14\"/></svg></span><span class=\"skills-chip-label\">APIs</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--unity\" aria-hidden=\"true\"><i class=\"devicon-unity-plain\"></i></span><span class=\"skills-chip-label\">Unity</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--ai\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16M7 7l10 10M17 7 7 17\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></span><span class=\"skills-chip-label\">AI</span></span>\n                                </div>\n                            </section>\n\n                            <section class=\"skills-card\">\n                                <div class=\"skills-card-header\">\n                                    <div class=\"skills-card-title\">Electrical</div>\n                                    <div class=\"skills-card-meta\">Engineering Foundations</div>\n                                </div>\n                                <div class=\"skills-chip-row\">\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--circuit\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h4M16 12h4M8 12a4 4 0 0 1 8 0 4 4 0 0 1-8 0Z\"/><path d=\"M12 4v4M12 16v4\"/></svg></span><span class=\"skills-chip-label\">Circuit Analysis</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--ac\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12c2.5-6 5.5-6 8 0s5.5 6 10 0\"/></svg></span><span class=\"skills-chip-label\">Ac Circuits</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--opamp\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 5v14l12-7L6 5Z\"/><path d=\"M3 9h3M3 15h3M18 12h3M7.5 9h2M7.5 15h2M8.5 14v2\"/></svg></span><span class=\"skills-chip-label\">Op-Amps</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--digital\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h5v10H4zM15 7h5v10h-5zM9 12h6\"/><path d=\"M6.5 10v4M17.5 10v4\"/></svg></span><span class=\"skills-chip-label\">Digital Logic</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--kcl\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3v6M12 15v6M3 12h6M15 12h6\"/></svg></span><span class=\"skills-chip-label\">KCL/KVL</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--phasor\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 18h14M6 18 17 7\"/><path d=\"M13 7h4v4\"/><path d=\"M8 18a7 7 0 0 1 2-5\"/></svg></span><span class=\"skills-chip-label\">Phasors</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--arduino\" aria-hidden=\"true\"><i class=\"devicon-arduino-plain colored\"></i></span><span class=\"skills-chip-label\">Arduino</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--ltspice\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2 5 13h6l-1 9 9-13h-6l1-7Z\"/></svg></span><span class=\"skills-chip-label\">LTSpice</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--brand skills-chip-icon--altium\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle class=\"altium-gold\" cx=\"12\" cy=\"12\" r=\"8\"/><path class=\"altium-dark\" d=\"M7 15.5 11.2 6h2L17 15.5h-2.2l-.8-2H10.2l-.8 2H7Zm3.8-3.7h2.6L12.1 8.4l-1.3 3.4Z\"/></svg></span><span class=\"skills-chip-label\">Altium</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--brand skills-chip-icon--kicad\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path class=\"kicad-blue\" d=\"M6 6h12v12H6z\"/><path class=\"kicad-gold\" d=\"M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3\"/><circle class=\"kicad-white\" cx=\"12\" cy=\"12\" r=\"2.4\"/></svg></span><span class=\"skills-chip-label\">KiCad</span></span>\n                                </div>\n                            </section>\n\n                            <section class=\"skills-card\">\n                                <div class=\"skills-card-header\">\n                                    <div class=\"skills-card-title\">Data & Automation</div>\n                                    <div class=\"skills-card-meta\">Engineering Workflow</div>\n                                </div>\n                                <div class=\"skills-chip-row\">\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--csv\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h9l3 3v15H6V3Z\"/><path d=\"M14 3v4h4M8 11h8M8 15h8M8 19h5\"/></svg></span><span class=\"skills-chip-label\">CSV Processing</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--excel\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5.5 12 4v16L4 18.5v-13Z\"/><path d=\"M12 6h8v12h-8\"/><path d=\"M15 9h3M15 12h3M15 15h3\"/><path d=\"m6.5 9 3 6M9.5 9l-3 6\"/></svg></span><span class=\"skills-chip-label\">Excel</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--log\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 5h14v14H5z\"/><path d=\"M8 9h8M8 12h8M8 15h5\"/></svg></span><span class=\"skills-chip-label\">Data Logging</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--calc\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h12v18H6z\"/><path d=\"M8 6h8v3H8zM8 12h2M12 12h2M16 12h0M8 15h2M12 15h2M16 15h0M8 18h6\"/></svg></span><span class=\"skills-chip-label\">Calculations</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--plot\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 19h16M5 17l4-5 4 3 6-8\"/><circle cx=\"9\" cy=\"12\" r=\"1.4\"/><circle cx=\"13\" cy=\"15\" r=\"1.4\"/><circle cx=\"19\" cy=\"7\" r=\"1.4\"/></svg></span><span class=\"skills-chip-label\">Plotting</span></span>\n                                    <span class=\"skills-chip\"><span class=\"skills-chip-icon skills-chip-icon--custom skills-chip-icon--automation\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z\"/><path d=\"M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1\"/></svg></span><span class=\"skills-chip-label\">Automation</span></span>\n                                </div>\n                            </section>\n                        </div>\n                    </div>\n                "
+    },
+    "contact": {
+      "title": "Contact",
+      "subtitle": "Get In Touch",
+      "content": "\n                    <div class=\"project-card animate-fade-in-up\">\n                        <div class=\"project-card-title\">Email</div>\n                        <div class=\"project-card-desc\">chhunsmanith@gmail.com</div>\n                    </div>\n                    <div class=\"project-card animate-fade-in-up\" style=\"animation-delay: 40ms;\">\n                        <div class=\"project-card-title\">GitHub</div>\n                        <div class=\"project-card-desc\">github.com/Manuith</div>\n                    </div>\n                    <div class=\"project-card animate-fade-in-up\" style=\"animation-delay: 80ms;\">\n                        <div class=\"project-card-title\">LinkedIn</div>\n                        <div class=\"project-card-desc\">linkedin.com/in/manith-chhun-14bba4258</div>\n                    </div>\n                    <p class=\"panel-body\" style=\"margin-top: 18px;\">Best way to reach me is by email, and you can also browse my work and background from the links above.</p>\n                "
+    },
+    "resume": {
+      "title": "Resume",
+      "subtitle": "Experience Overview",
+      "content": "\n                    <a class=\"project-card animate-fade-in-up\" href=\"assets/documents/Manith_Chhun_resumeEN.pdf\" target=\"_blank\" rel=\"noreferrer\" style=\"display: block; text-decoration: none;\">\n                        <div class=\"project-card-title\">English Resume</div>\n                        <div class=\"project-card-desc\">Download the English version of my resume.</div>\n                    </a>\n                    <a class=\"project-card animate-fade-in-up\" href=\"assets/documents/Manith_Chhun_resumeFR.pdf\" target=\"_blank\" rel=\"noreferrer\" style=\"display: block; margin-top: 18px; text-decoration: none; animation-delay: 40ms;\">\n                        <div class=\"project-card-title\">French Resume</div>\n                        <div class=\"project-card-desc\">Download the French version of my resume.</div>\n                    </a>\n                "
+    },
+    "work": {
+      "title": "Experience",
+      "subtitle": "Work History",
+      "content": "\n                    <div class=\"education-timeline\">\n                        <div class=\"education-item\">\n                            <div class=\"education-dot\"></div>\n                            <div class=\"education-content\">\n                                <div class=\"education-period\">2022 - 2023</div>\n                                <div class=\"education-school\">Sales Associate - Ecko Unltd</div>\n                                <div class=\"education-degree\">Rosemere, QC</div>\n                                <div class=\"education-note\">Delivered customer service and sales support in a fast-paced retail environment while building communication, teamwork, and problem-solving skills.</div>\n                            </div>\n                        </div>\n                    </div>\n                "
+    }
+  },
+  "viewport": {
+    "width": 563,
+    "height": 374
+  },
+  "canvas": {
+    "x": 0,
+    "y": 0,
+    "width": 563,
+    "height": 374,
+    "top": 0,
+    "right": 563,
+    "bottom": 374,
+    "left": 0
+  }
+}
