@@ -1,0 +1,107 @@
+.intro {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  align-items: end;
+  padding-block: clamp(var(--space-6), 4.75vw, var(--space-section));
+}
+
+.intro-headline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+  color: var(--color-action);
+}
+
+.intro-headline::before {
+  flex: 0 0 var(--space-5);
+  block-size: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.intro-name {
+  font-size: var(--text-display);
+  font-weight: 650;
+  letter-spacing: -0.08em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.intro-content {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 38ch;
+  color: var(--color-muted);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.intro-content .link-group {
+  font-size: 1rem;
+}
+
+.project-grid,
+.background-grid,
+.skill-grid,
+.contact-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.background-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-5) var(--space-7);
+}
+
+.background-grid .group-heading,
+.skill-group .group-heading,
+.contact-grid .group-heading {
+  margin-block-end: var(--space-3);
+}
+
+.skill-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.skill-group,
+.contact-grid {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+}
+
+.skill-group {
+  background: var(--color-surface);
+}
+
+.contact-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  background: var(--color-subtle);
+}
+
+.resume {
+  scroll-margin-block-start: var(--space-4);
+}
+
+@media (min-width: 52rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+
+  .intro-content {
+    border-inline-start: 1px solid var(--color-border);
+    padding-inline-start: var(--space-5);
+  }
+}
+
+@media (max-width: 36rem) {
+  .skill-group,
+  .contact-grid {
+    padding: var(--space-4);
+  }
+}

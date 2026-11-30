@@ -1,0 +1,128 @@
+:root {
+  color-scheme: dark;
+
+  --color-page: #0d1220;
+  --color-surface: #151e30;
+  --color-subtle: #1b2942;
+  --color-media: #111a2b;
+  --color-text: #eff4ff;
+  --color-muted: #afbed7;
+  --color-border: #30405c;
+  --color-control-border: #7285ab;
+  --color-action: #91baff;
+  --color-action-fill: #315bd2;
+  --color-action-hover: #3966db;
+  --color-on-action: #fff;
+  --color-focus: #ffd08a;
+  --color-backdrop: rgb(5 9 18 / 82%);
+
+  --font-body: 'Space Grotesk Variable', sans-serif;
+  --font-meta: 'JetBrains Mono Variable', monospace;
+  --text-meta: 0.75rem;
+  --text-small: 0.9rem;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --text-group: 1.1875rem;
+  --text-card: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  --text-section: clamp(1.875rem, 1.45rem + 1.6vw, 3rem);
+  --text-title: clamp(2.375rem, 1.25rem + 4.2vw, 5.25rem);
+  --text-display: clamp(3rem, 1.4rem + 6.1vw, 7rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-section: clamp(2.75rem, 5.5vw, 5rem);
+  --page-gutter: clamp(1.125rem, 4.5vw, 4rem);
+  --page-width: 76rem;
+  --text-measure: 62ch;
+  --control-size: 2.75rem;
+  --radius: 0.375rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+:where(h1, h2, h3, p, ul, figure) {
+  margin: 0;
+}
+
+:where(h1, h2, h3) {
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+:where(main, section, .resume)[tabindex='-1']:focus {
+  outline: none;
+}
+
+.container {
+  inline-size: min(100% - var(--page-gutter) * 2, var(--page-width));
+  margin-inline: auto;
+}
+
+.type-meta {
+  font-family: var(--font-meta);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+
+.group-heading {
+  font-size: var(--text-group);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
