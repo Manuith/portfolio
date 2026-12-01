@@ -1,4 +1,5 @@
 import { assetUrl } from '../../assetUrl';
+import { Icon } from '../../components/Icon';
 import { PageSection } from '../../components/PageSection';
 import { ProjectCard } from '../../components/ProjectCard';
 import { TagList } from '../../components/TagList';
@@ -17,12 +18,9 @@ export function PortfolioHome() {
   return (
     <div className="container">
       <section className="intro" aria-labelledby="portfolio-title">
-        <div>
-          <p className="intro-headline type-meta">{profile.headline}</p>
-          <h1 className="intro-name" id="portfolio-title">
-            {profile.name}
-          </h1>
-        </div>
+        <h1 className="intro-name" id="portfolio-title">
+          {profile.name}
+        </h1>
         <div className="intro-content">
           <p>{profile.introduction}</p>
           <div className="link-group">
@@ -33,6 +31,7 @@ export function PortfolioHome() {
               View projects <span aria-hidden="true">↓</span>
             </a>
             <a className="link-button" href="#resume">
+              <Icon name="document" />
               Résumé
             </a>
           </div>
@@ -84,9 +83,10 @@ export function PortfolioHome() {
           <div>
             <h3 className="group-heading">Find me</h3>
             <div className="link-group">
-              {profile.contact.map(({ label, href }) => (
+              {profile.contact.map(({ label, href, icon }) => (
                 <a className="link-button" key={href} href={href}>
-                  {label} <span aria-hidden="true">↗</span>
+                  <Icon name={icon} />
+                  {label}
                 </a>
               ))}
             </div>
@@ -95,8 +95,14 @@ export function PortfolioHome() {
             <h3 className="group-heading">Résumé</h3>
             <div className="link-group">
               {profile.resumes.map(({ label, path }) => (
-                <a className="link-button" key={path} href={assetUrl(path)}>
-                  {label} <span className="type-meta">PDF</span>
+                <a
+                  className="link-button"
+                  key={path}
+                  href={assetUrl(path)}
+                  aria-label={label + ' résumé'}
+                >
+                  <Icon name="document" />
+                  {label}
                 </a>
               ))}
             </div>

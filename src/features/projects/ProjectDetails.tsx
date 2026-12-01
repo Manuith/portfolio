@@ -1,24 +1,46 @@
+import { useId } from 'react';
+import { Modal } from '../../components/Modal';
 import { TagList } from '../../components/TagList';
 import type { Project } from '../../data/projects';
 import { sections } from '../../sections';
 import { Gallery } from './Gallery';
 
-export function ProjectDetails({ project }: { project: Project }) {
-  return (
-    <article
-      className="container project-detail"
-      aria-labelledby="project-title"
-    >
-      <a className="back-link" href={'#' + sections.projects.id}>
-        <span aria-hidden="true">←</span> All projects
-      </a>
+export function ProjectDetails({
+  project,
+  onClose,
+}: {
+  project: Project;
+  onClose?: (() => void) | undefined;
+}) {
+  const titleId = useId();
+  const Heading = onClose ? 'h2' : 'h1';
+  const summary = <p className="project-detail-summary">{project.summary}</p>;
+  const detail = (
+    <article className="container project-detail" aria-labelledby={titleId}>
+      {!onClose && (
+        <a className="back-link" href={'#' + sections.projects.id}>
+          <span aria-hidden="true">←</span> All projects
+        </a>
+      )}
 
       <header className="project-detail-header">
         <p className="type-meta project-meta">
           {project.role} <span aria-hidden="true">·</span> {project.status}
         </p>
-        <h1 id="project-title">{project.name}</h1>
-        <p className="project-detail-summary">{project.summary}</p>
+        <Heading id={titleId} className="project-detail-title">
+          {project.name}
+        </Heading>
+        {onClose && (
+          <button
+            className="icon-button project-dialog-close"
+            type="button"
+            aria-label="Close project"
+            onClick={onClose}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        )}
+        {!onClose && summary}
       </header>
 
       <div className="project-detail-grid">
@@ -26,6 +48,7 @@ export function ProjectDetails({ project }: { project: Project }) {
           <Gallery images={project.images} projectName={project.name} />
         )}
         <div className="project-detail-notes">
+          {onClose && summary}
           {project.highlights.length > 0 && (
             <section aria-labelledby="highlights-heading">
               <h2 className="group-heading" id="highlights-heading">
@@ -49,5 +72,13 @@ export function ProjectDetails({ project }: { project: Project }) {
         </div>
       </div>
     </article>
+  );
+
+  return onClose ? (
+    <Modal className="project-dialog" labelledBy={titleId} onClose={onClose}>
+      {detail}
+    </Modal>
+  ) : (
+    detail
   );
 }

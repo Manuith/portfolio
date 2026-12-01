@@ -1,0 +1,25 @@
+.circuit-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-image: var(--circuit-tile, none);
+  background-size: var(--circuit-tile-size, auto);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .circuit-glow {
+    mask-image: radial-gradient(
+      circle 15rem at var(--circuit-x, 50%) var(--circuit-y, 50%),
+      #000,
+      rgb(0 0 0 / 88%) 28%,
+      transparent 100%
+    );
+    transition: opacity 160ms ease;
+  }
+
+  .circuit-glow[data-active] {
+    opacity: 0.8;
+  }
+}

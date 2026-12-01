@@ -7,27 +7,27 @@ export interface TimelineEntry {
 
 interface SkillGroup {
   name: string;
-  skills: readonly string[];
+  skills: readonly { label: string; icon: IconName }[];
 }
 
 export const profile = {
   name: 'Manith Chhun',
-  headline: 'Electrical Engineering Co-op Student',
   introduction:
     'I study electrical engineering at Concordia University, with a background in computer science. I build projects in energy systems, electronics, and software.',
   contact: [
-    { label: 'Email', href: 'mailto:chhunsmanith@gmail.com' },
-    { label: 'GitHub', href: 'https://github.com/Manuith' },
+    { label: 'Email', href: 'mailto:chhunsmanith@gmail.com', icon: 'mail' },
+    { label: 'GitHub', href: 'https://github.com/Manuith', icon: 'github' },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/manith-chhun-14bba4258/',
+      icon: 'linkedin',
     },
   ],
   resumes: [
     { label: 'English', path: 'assets/documents/Manith_Chhun_resumeEN.pdf' },
     { label: 'French', path: 'assets/documents/Manith_Chhun_resumeFR.pdf' },
   ],
-};
+} as const;
 
 export const education: readonly TimelineEntry[] = [
   {
@@ -55,29 +55,36 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     name: 'Electronics',
     skills: [
-      'Arduino',
-      'LTspice',
-      'Circuit Analysis',
-      'Digital Logic',
-      'Altium',
-      'KiCad',
+      { label: 'Arduino', icon: 'arduino' },
+      { label: 'LTspice', icon: 'ltspice' },
+      { label: 'Circuit Analysis', icon: 'circuit' },
+      { label: 'Digital Logic', icon: 'digital' },
+      { label: 'Altium', icon: 'altium' },
+      { label: 'KiCad', icon: 'kicad' },
     ],
   },
   {
     name: 'Software',
     skills: [
-      'Python',
-      'C++',
-      'C#',
-      'JavaScript',
-      'HTML/CSS',
-      'React',
-      'Unity',
-      'Git',
+      { label: 'Python', icon: 'python' },
+      { label: 'C++', icon: 'cpp' },
+      { label: 'C#', icon: 'csharp' },
+      { label: 'JavaScript', icon: 'javascript' },
+      { label: 'HTML/CSS', icon: 'htmlcss' },
+      { label: 'React', icon: 'react' },
+      { label: 'Unity', icon: 'unity' },
+      { label: 'Git', icon: 'git' },
     ],
   },
   {
     name: 'Data & Automation',
-    skills: ['MATLAB', 'Excel', 'Data Logging', 'CSV Processing', 'Plotting'],
+    skills: [
+      { label: 'MATLAB', icon: 'matlab' },
+      { label: 'Excel', icon: 'excel' },
+      { label: 'Data Logging', icon: 'log' },
+      { label: 'CSV Processing', icon: 'csv' },
+      { label: 'Plotting', icon: 'plot' },
+    ],
   },
 ];
+import type { IconName } from '../components/Icon';

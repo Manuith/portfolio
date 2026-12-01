@@ -17,10 +17,10 @@
   margin-block: var(--space-4) var(--space-6);
 }
 
-.project-detail-header h1 {
+.project-detail-title {
   font-size: var(--text-title);
   font-weight: 650;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
@@ -28,6 +28,63 @@
   max-inline-size: var(--text-measure);
   color: var(--color-muted);
   font-size: var(--text-lead);
+}
+
+.project-dialog {
+  inline-size: min(
+    100% - var(--space-5) * 2,
+    var(--page-width) + var(--space-7) * 2
+  );
+  block-size: calc(100dvh - var(--space-6) * 2);
+  max-inline-size: none;
+  max-block-size: none;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius);
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+}
+
+html:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.project-dialog .project-detail {
+  inline-size: 100%;
+  padding: 0;
+}
+
+.project-dialog .project-detail-header {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  margin: 0;
+  padding: var(--space-5) var(--space-6);
+  padding-inline-end: calc(var(--space-6) * 2 + var(--control-size));
+  background: var(--color-surface);
+}
+
+.project-dialog .project-detail-title {
+  font-size: clamp(1.6rem, 4vw, 3.45rem);
+}
+
+.project-dialog .project-detail-grid {
+  padding: var(--space-6);
+}
+
+.project-dialog .gallery-preview {
+  aspect-ratio: 4 / 3;
+}
+
+.project-dialog .gallery-preview .project-media {
+  object-fit: contain;
+}
+
+.project-dialog-close {
+  position: absolute;
+  inset-block-start: var(--space-5);
+  inset-inline-end: var(--space-6);
 }
 
 .project-detail-grid {
@@ -131,7 +188,8 @@
   color: var(--color-text);
 }
 
-.media-dialog::backdrop {
+.media-dialog::backdrop,
+.project-dialog::backdrop {
   background: var(--color-backdrop);
 }
 
@@ -148,5 +206,26 @@
 @media (min-width: 56rem) {
   .project-detail-grid:has(.gallery) {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .project-dialog {
+    inline-size: calc(100% - var(--space-3) * 2);
+    block-size: calc(100dvh - var(--space-3) * 2);
+  }
+
+  .project-dialog .project-detail-header,
+  .project-dialog .project-detail-grid {
+    padding: var(--space-4);
+  }
+
+  .project-dialog .project-detail-header {
+    padding-inline-end: calc(var(--space-4) * 2 + var(--control-size));
+  }
+
+  .project-dialog-close {
+    inset-block-start: var(--space-4);
+    inset-inline-end: var(--space-4);
   }
 }

@@ -26,6 +26,8 @@ Keep React, TypeScript, and Vite. The interface is being redesigned from scratch
 
 ### Add or update an entry
 
+Set `projectPresentation` in [src/portfolioSettings.ts](src/portfolioSettings.ts) to `modal` or `page` to switch the presentation of all project links. Both modes use the same project records and detail component.
+
 1. For a project, add or update its record in `projects.ts`. Use a unique lowercase hyphenated slug and keep it stable once linked. Supply a factual summary, personal or team role, status, tools, and any supported highlights.
 2. Put project images under `public/assets/images/projects/` and reference them as `assets/images/projects/filename.ext`. Supply meaningful alt text, a caption, and a media kind of `photo`, `screenshot`, or `schematic`. The first image is the card cover. Existing media components handle the presentation and the Vite base path.
 3. Add education, experience, skills, or contact entries to the relevant data list. Content-only additions should change the data and applicable media files. The existing components render new entries automatically.
@@ -37,6 +39,12 @@ The files under `docs/research/` are historical references for verifying source 
 
 Review the diff for duplicated content, styling, or behavior and check the changed feature through its normal entry point. In the handoff, identify the existing pattern reused and explain any new shared pattern or material assumption.
 
-Run `rtk npm run check`. For a project addition, verify its homepage card and direct `#/projects/<slug>` link with the portfolio served under `/portfolio/`.
+Run `rtk npm run check`. For a project addition, verify its homepage card and direct `#/projects/<slug>` link on port 5173.
+
+For visual changes, capture and inspect browser screenshots on port 5173. For interactive changes, capture the relevant active state, such as hover or an open dialog. Keep screenshots outside the repository.
 
 When available, use `caveman:lean-build` for feature work where the existing owner of a behavior is unclear, and `doubt` to challenge a specific uncertain assumption.
+
+## Local server
+
+Use port 5173 for all local portfolio development, previews, browser checks, and screenshots. Reuse the portfolio server already on that port. If a server needs to be started, use `rtk npm run dev -- --port 5173 --strictPort` from this repository so Vite fails if the port is occupied. If another app owns port 5173, report the conflict and wait for it to be resolved.

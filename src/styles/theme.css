@@ -13,11 +13,11 @@
   --color-action-fill: #315bd2;
   --color-action-hover: #3966db;
   --color-on-action: #fff;
-  --color-focus: #ffd08a;
+  --color-focus: var(--color-action);
   --color-backdrop: rgb(5 9 18 / 82%);
 
-  --font-body: 'Space Grotesk Variable', sans-serif;
-  --font-meta: 'JetBrains Mono Variable', monospace;
+  --font-body: system-ui, sans-serif;
+  --font-weight-bold: 700;
   --text-meta: 0.75rem;
   --text-small: 0.9rem;
   --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
@@ -54,6 +54,10 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.6;
+}
+
+#root {
+  isolation: isolate;
 }
 
 :where(h1, h2, h3, p, ul, figure) {
@@ -93,15 +97,14 @@ img {
 }
 
 .type-meta {
-  font-family: var(--font-meta);
   font-size: var(--text-meta);
+  font-weight: 600;
   line-height: 1.5;
 }
 
 .group-heading {
   font-size: var(--text-group);
   font-weight: 650;
-  letter-spacing: -0.025em;
 }
 
 .skip-link {
