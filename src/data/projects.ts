@@ -267,13 +267,48 @@ function createProjects(fr: boolean): readonly Project[] {
     },
     {
       slug: 'robotic-arm',
-      name: fr ? 'Bras Robotique' : 'Robotic Arm',
-      stack: ['ST-LINK V2'],
+      name: fr ? 'Commande de bras robotique' : 'Robotic Arm Control',
+      status: 'In Progress',
+      stack: ['STM32', 'ESP32', 'UART', 'PWM', 'USB-C PD', 'ST-LINK V2'],
       summary: fr
-        ? 'Montage électronique du bras robotique avec une carte de commande de servomoteurs reliée à un programmateur ST-LINK V2.'
-        : 'Robotic arm electronics setup with a servo control board connected to an ST-LINK V2 programmer.',
-      highlights: [],
+        ? 'Système de commande d’un bras robotique à l’aide d’une manette PS4. Un ESP32 transmet les positions des joysticks à un STM32, qui calcule les mouvements du bras et pilote les servomoteurs.'
+        : 'Control system for a robotic arm operated with a PS4 controller. An ESP32 forwards joystick positions to an STM32, which calculates arm movements and drives the servos.',
+      highlights: [
+        fr
+          ? 'L’ESP32 reçoit les commandes de la manette PS4 appairée et transmet les valeurs des joysticks au STM32 avec un traitement minimal. La liaison UART est unidirectionnelle et passe par le port d’extension SBUS, sans données de retour du STM32.'
+          : 'The ESP32 receives commands from the paired PS4 controller and forwards joystick values with minimal processing. It sends them to the STM32 over a one-way UART link through the SBUS expansion port, with no return data from the STM32.',
+        fr
+          ? 'Le STM32 prend en charge la cinématique, les algorithmes de commande et le pilotage des servomoteurs. La carte prévoit huit voies PWM et une mesure de courant sur chaque voie.'
+          : 'The STM32 handles kinematics, control algorithms, and servo actuation. The board provides eight PWM channels with current sensing on each channel.',
+        fr
+          ? 'Le schéma prévoit une entrée USB-C Power Delivery de 20 V et un convertisseur de 5,2 V / 8 A pour alimenter les servomoteurs.'
+          : 'The block diagram specifies a 20 V USB-C Power Delivery input and a 5.2 V, 8 A converter for the servos.',
+      ],
       images: [
+        {
+          src: 'assets/images/projects/robotic-arm-block-diagram.png',
+          kind: 'schematic',
+          label: fr
+            ? 'Schéma fonctionnel de la commande'
+            : 'Control Block Diagram',
+          note: fr
+            ? 'Le STM32 relie les interfaces de communication aux huit voies des servomoteurs. Un convertisseur dédié alimente les servomoteurs à partir de l’entrée USB-C.'
+            : 'The STM32 connects the communication interfaces to the eight servo channels. A dedicated converter supplies servo power from the USB-C input.',
+          alt: fr
+            ? 'Schéma fonctionnel montrant le STM32, l’alimentation USB-C, les interfaces d’extension, les sorties PWM et la mesure de courant des servomoteurs'
+            : 'Block diagram showing the STM32, USB-C power, expansion interfaces, servo PWM outputs, and current sensing',
+        },
+        {
+          src: 'assets/images/projects/robotic-arm.png',
+          kind: 'photo',
+          label: fr ? 'Bras robotique' : 'Robotic Arm',
+          note: fr
+            ? 'Bras articulé à servomoteurs muni d’une pince.'
+            : 'Articulated servo arm with a gripper.',
+          alt: fr
+            ? 'Bras robotique noir avec servomoteurs et pince, monté sur une base métallique'
+            : 'Black robotic arm with servos and a gripper mounted on a metal base',
+        },
         {
           src: 'assets/images/projects/robotic-arm-controller.png',
           kind: 'photo',
