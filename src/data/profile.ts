@@ -42,9 +42,7 @@ function createEducation(fr: boolean): readonly TimelineEntry[] {
   return [
     {
       organization: fr ? 'Université Concordia' : 'Concordia University',
-      title: fr
-        ? 'Génie électrique'
-        : 'Electrical Engineering',
+      title: fr ? 'Génie électrique' : 'Electrical Engineering',
       period: fr ? 'Depuis 2025' : '2025–Present',
     },
     {
