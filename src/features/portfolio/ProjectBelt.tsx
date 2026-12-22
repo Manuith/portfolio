@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ProjectCard } from '../../components/ProjectCard';
-import { projects } from '../../data/projects';
+import { projects, projectsByLanguage } from '../../data/projects';
+import { useCopy, useLanguage } from '../../language';
 import { projectHref } from '../projects/projectHref';
 
 const motionPreference = '(prefers-reduced-motion: reduce)';
 const pixelsPerSecond = 56;
+const hoverPauseDelayMs = 1500;
 const resumeDelayMs = 3000;
 
 function cycleWidth(track: HTMLDivElement) {
@@ -15,8 +17,10 @@ function cycleWidth(track: HTMLDivElement) {
 }
 
 export function ProjectBelt({ modalOpen }: { modalOpen: boolean }) {
+  const copy = useCopy();
+  const localizedProjects = projectsByLanguage[useLanguage()];
   const viewport = useRef<HTMLDivElement>(null);
-  const mouseOver = useRef(false);
+  const hoverPauseAt = useRef(Infinity);
   const resumeAt = useRef(0);
   const automaticPosition = useRef<number | null>(null);
   const [overflow, setOverflow] = useState(false);
@@ -58,7 +62,7 @@ export function ProjectBelt({ modalOpen }: { modalOpen: boolean }) {
       previousTime = time;
       if (
         time < resumeAt.current ||
-        mouseOver.current ||
+        time >= hoverPauseAt.current ||
         track.matches(':focus-visible, :has(:focus-visible)')
       ) {
         return;
@@ -120,14 +124,16 @@ export function ProjectBelt({ modalOpen }: { modalOpen: boolean }) {
         id="project-belt"
         ref={viewport}
         role="group"
-        aria-label="Project cards"
+        aria-label={copy.projectCards}
         tabIndex={overflow ? 0 : undefined}
         onPointerEnter={(event) => {
-          mouseOver.current = event.pointerType === 'mouse';
+          if (event.pointerType === 'mouse') {
+            hoverPauseAt.current = performance.now() + hoverPauseDelayMs;
+          }
         }}
         onPointerLeave={() => {
-          mouseOver.current = false;
-          delayMotion();
+          if (performance.now() >= hoverPauseAt.current) delayMotion();
+          hoverPauseAt.current = Infinity;
         }}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) delayMotion();
@@ -181,7 +187,7 @@ export function ProjectBelt({ modalOpen }: { modalOpen: boolean }) {
           }
         }}
       >
-        {projects.map((project) => (
+        {localizedProjects.map((project) => (
           <ProjectCard
             key={project.slug}
             project={project}
@@ -190,7 +196,7 @@ export function ProjectBelt({ modalOpen }: { modalOpen: boolean }) {
         ))}
         {overflow &&
           [1, 2].flatMap((copy) =>
-            projects.map((project) => (
+            localizedProjects.map((project) => (
               <ProjectCard
                 key={copy + '-' + project.slug}
                 project={project}
@@ -204,12 +210,12 @@ export function ProjectBelt({ modalOpen }: { modalOpen: boolean }) {
         <div
           className="project-belt-controls"
           role="group"
-          aria-label="Project controls"
+          aria-label={copy.projectControls}
         >
           <button
             type="button"
             className="icon-button"
-            aria-label="Previous project"
+            aria-label={copy.previousProject}
             aria-controls="project-belt"
             onClick={() => stepByCard(-1)}
           >
@@ -218,7 +224,7 @@ export function ProjectBelt({ modalOpen }: { modalOpen: boolean }) {
           <button
             type="button"
             className="icon-button"
-            aria-label="Next project"
+            aria-label={copy.nextProject}
             aria-controls="project-belt"
             onClick={() => stepByCard(1)}
           >

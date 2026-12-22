@@ -1,6 +1,15 @@
+import { useCopy, useLanguage, type Language } from '../language';
 import { sections } from '../sections';
 
-export function SiteHeader({ name }: { name: string }) {
+export function SiteHeader({
+  name,
+  onLanguageChange,
+}: {
+  name: string;
+  onLanguageChange: (language: Language) => void;
+}) {
+  const copy = useCopy();
+  const next = useLanguage() === 'en' ? 'fr' : 'en';
   const initials = name
     .split(' ')
     .map((word) => word.charAt(0))
@@ -15,13 +24,23 @@ export function SiteHeader({ name }: { name: string }) {
           </span>
           {name}
         </a>
-        <nav aria-label="Main navigation">
+        <nav aria-label={copy.navigation}>
           <ul className="site-nav">
-            {Object.values(sections).map(({ id, navLabel }) => (
+            {Object.values(sections).map(({ id }) => (
               <li key={id}>
-                <a href={'#' + id}>{navLabel}</a>
+                <a href={'#' + id}>{copy[id]}</a>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                className="link-button language-switch"
+                lang={next === 'fr' ? 'fr-CA' : 'en'}
+                onClick={() => onLanguageChange(next)}
+              >
+                {next === 'fr' ? 'Français' : 'English'}
+              </button>
+            </li>
           </ul>
         </nav>
       </div>

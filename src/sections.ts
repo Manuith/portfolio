@@ -1,10 +1,6 @@
 export const sections = {
-  projects: {
-    id: 'projects',
-    title: 'Projects',
-    navLabel: 'Projects',
-  },
-  background: { id: 'background', title: 'Background', navLabel: 'Background' },
-  skills: { id: 'skills', title: 'Skills', navLabel: 'Skills' },
-  contact: { id: 'contact', title: 'Contact', navLabel: 'Contact' },
+  projects: { id: 'projects' },
+  background: { id: 'background' },
+  skills: { id: 'skills' },
+  contact: { id: 'contact' },
 } as const;

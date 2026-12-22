@@ -4,16 +4,20 @@ import { PageSection } from '../../components/PageSection';
 import { TagList } from '../../components/TagList';
 import { Timeline } from '../../components/Timeline';
 import {
-  education,
+  educationByLanguage,
   // experience,
-  profile,
-  skillGroups,
+  profileByLanguage,
+  skillsByLanguage,
 } from '../../data/profile';
 import { projects } from '../../data/projects';
+import { useCopy, useLanguage } from '../../language';
 import { sections } from '../../sections';
 import { ProjectBelt } from './ProjectBelt';
 
 export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
+  const language = useLanguage();
+  const copy = useCopy();
+  const profile = profileByLanguage[language];
   return (
     <div className="container">
       <section className="intro" aria-labelledby="portfolio-title">
@@ -27,7 +31,7 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
               className="link-button link-button-primary"
               href={'#' + sections.projects.id}
             >
-              View projects <span aria-hidden="true">↓</span>
+              {copy.viewProjects} <span aria-hidden="true">↓</span>
             </a>
             {/* <a className="link-button" href="#resume">
               <Icon name="document" />
@@ -37,19 +41,19 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
         </div>
       </section>
 
-      <PageSection section={sections.projects}>
+      <PageSection section={{ ...sections.projects, title: copy.projects }}>
         {projects.length > 0 ? (
           <ProjectBelt modalOpen={modalOpen} />
         ) : (
-          <p>No projects are listed yet.</p>
+          <p>{copy.emptyProjects}</p>
         )}
       </PageSection>
 
-      <PageSection section={sections.background}>
+      <PageSection section={{ ...sections.background, title: copy.background }}>
         <div className="background-grid">
           <div>
-            <h3 className="group-heading">Education</h3>
-            <Timeline entries={education} />
+            <h3 className="group-heading">{copy.education}</h3>
+            <Timeline entries={educationByLanguage[language]} />
           </div>
           {/* <div>
             <h3 className="group-heading">Experience</h3>
@@ -58,9 +62,9 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
         </div>
       </PageSection>
 
-      <PageSection section={sections.skills}>
+      <PageSection section={{ ...sections.skills, title: copy.skills }}>
         <div className="skill-grid">
-          {skillGroups.map(({ name, skills }) => (
+          {skillsByLanguage[language].map(({ name, skills }) => (
             <div className="skill-group" key={name}>
               <h3 className="group-heading">{name}</h3>
               <TagList items={skills} />
@@ -69,10 +73,9 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
         </div>
       </PageSection>
 
-      <PageSection section={sections.contact}>
+      <PageSection section={{ ...sections.contact, title: copy.contact }}>
         <div className="contact-grid">
           <div>
-            <h3 className="group-heading">Find me</h3>
             <div className="link-group">
               {profile.contact.map(({ label, href, icon }) => (
                 <a className="link-button" key={href} href={href}>

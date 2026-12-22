@@ -3,6 +3,8 @@ import { Modal } from '../../components/Modal';
 import { ProjectMedia } from '../../components/ProjectMedia';
 import type { ProjectImage } from '../../data/projects';
 
+import { useCopy } from '../../language';
+
 function GalleryControls({
   position,
   count,
@@ -12,6 +14,7 @@ function GalleryControls({
   count: number;
   onCycle: (direction: number) => void;
 }) {
+  const copy = useCopy();
   if (count < 2) return null;
 
   return (
@@ -19,7 +22,7 @@ function GalleryControls({
       <button
         type="button"
         className="icon-button"
-        aria-label="Previous project image"
+        aria-label={copy.previousImage}
         onClick={() => onCycle(-1)}
       >
         <span aria-hidden="true">←</span>
@@ -31,7 +34,7 @@ function GalleryControls({
       <button
         type="button"
         className="icon-button"
-        aria-label="Next project image"
+        aria-label={copy.nextImage}
         onClick={() => onCycle(1)}
       >
         <span aria-hidden="true">→</span>
@@ -47,6 +50,7 @@ export function Gallery({
   images: readonly ProjectImage[];
   projectName: string;
 }) {
+  const copy = useCopy();
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const dialogTitleId = useId();
@@ -69,12 +73,12 @@ export function Gallery({
             event.currentTarget.focus();
             setExpanded(true);
           }}
-          aria-label={'View full image: ' + image.label}
+          aria-label={copy.fullImage + ' · ' + image.label}
           aria-haspopup="dialog"
         >
           <ProjectMedia image={image} loading="eager" />
           <span className="gallery-preview-label" aria-hidden="true">
-            View full image ↗
+            {copy.fullImage} ↗
           </span>
         </button>
         <figcaption className="gallery-caption">
@@ -115,7 +119,7 @@ export function Gallery({
               className="link-button"
               onClick={() => setExpanded(false)}
             >
-              Close <span aria-hidden="true">×</span>
+              {copy.close} <span aria-hidden="true">×</span>
             </button>
           </div>
           <div className="media-dialog-image">

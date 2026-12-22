@@ -1,3 +1,5 @@
+import type { IconName } from '../components/Icon';
+
 export interface TimelineEntry {
   organization: string;
   title: string;
@@ -10,37 +12,50 @@ interface SkillGroup {
   skills: readonly { label: string; icon: IconName }[];
 }
 
-export const profile = {
-  name: 'Manith Chhun',
-  introduction:
-    'I study electrical engineering at Concordia University and build projects in energy systems, electronics, and software.',
-  contact: [
-    { label: 'Email', href: 'mailto:chhunsmanith@gmail.com', icon: 'mail' },
-    { label: 'GitHub', href: 'https://github.com/Manuith', icon: 'github' },
-    {
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/manith-chhun-14bba4258/',
-      icon: 'linkedin',
-    },
-  ],
-  resumes: [
-    { label: 'English', path: 'assets/documents/Manith_Chhun_resumeEN.pdf' },
-    { label: 'French', path: 'assets/documents/Manith_Chhun_resumeFR.pdf' },
-  ],
-} as const;
+function createProfile(fr: boolean) {
+  return {
+    name: 'Manith Chhun',
+    introduction: fr
+      ? 'J’étudie en génie électrique à l’Université Concordia et je réalise des projets en systèmes embarqués, en électronique et en développement logiciel.'
+      : 'I study electrical engineering at Concordia University and build projects in embedded systems, electronics, and software.',
+    contact: [
+      {
+        label: fr ? 'Courriel' : 'Email',
+        href: 'mailto:chhunsmanith@gmail.com',
+        icon: 'mail',
+      },
+      { label: 'GitHub', href: 'https://github.com/Manuith', icon: 'github' },
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/manith-chhun-14bba4258/',
+        icon: 'linkedin',
+      },
+    ],
+    resumes: [
+      { label: 'English', path: 'assets/documents/Manith_Chhun_resumeEN.pdf' },
+      { label: 'French', path: 'assets/documents/Manith_Chhun_resumeFR.pdf' },
+    ],
+  } as const;
+}
 
-export const education: readonly TimelineEntry[] = [
-  {
-    organization: 'Concordia University',
-    title: 'Electrical Engineering (Co-op)',
-    period: '2025–Present',
-  },
-  {
-    organization: 'Collège Lionel-Groulx',
-    title: 'DEC in Computer Science and Mathematics',
-    period: '2023–2025',
-  },
-];
+function createEducation(fr: boolean): readonly TimelineEntry[] {
+  return [
+    {
+      organization: fr ? 'Université Concordia' : 'Concordia University',
+      title: fr
+        ? 'Génie électrique'
+        : 'Electrical Engineering',
+      period: fr ? 'Depuis 2025' : '2025–Present',
+    },
+    {
+      organization: 'Collège Lionel-Groulx',
+      title: fr
+        ? 'DEC en sciences informatiques et mathématiques'
+        : 'DEC in Computer Science and Mathematics',
+      period: '2023–2025',
+    },
+  ];
+}
 
 export const experience: readonly TimelineEntry[] = [
   {
@@ -51,40 +66,60 @@ export const experience: readonly TimelineEntry[] = [
   },
 ];
 
-export const skillGroups: readonly SkillGroup[] = [
-  {
-    name: 'Electronics',
-    skills: [
-      { label: 'Arduino', icon: 'arduino' },
-      { label: 'LTspice', icon: 'ltspice' },
-      { label: 'Circuit Analysis', icon: 'circuit' },
-      { label: 'Digital Logic', icon: 'digital' },
-      { label: 'Altium', icon: 'altium' },
-      { label: 'KiCad', icon: 'kicad' },
-    ],
-  },
-  {
-    name: 'Software',
-    skills: [
-      { label: 'Python', icon: 'python' },
-      { label: 'C++', icon: 'cpp' },
-      { label: 'C#', icon: 'csharp' },
-      { label: 'JavaScript', icon: 'javascript' },
-      { label: 'HTML/CSS', icon: 'htmlcss' },
-      { label: 'React', icon: 'react' },
-      { label: 'Unity', icon: 'unity' },
-      { label: 'Git', icon: 'git' },
-    ],
-  },
-  {
-    name: 'Data & Automation',
-    skills: [
-      { label: 'MATLAB', icon: 'matlab' },
-      { label: 'Excel', icon: 'excel' },
-      { label: 'Data Logging', icon: 'log' },
-      { label: 'CSV Processing', icon: 'csv' },
-      { label: 'Plotting', icon: 'plot' },
-    ],
-  },
-];
-import type { IconName } from '../components/Icon';
+function createSkillGroups(fr: boolean): readonly SkillGroup[] {
+  return [
+    {
+      name: fr ? 'Électronique' : 'Electronics',
+      skills: [
+        { label: 'Arduino', icon: 'arduino' },
+        { label: 'LTspice', icon: 'ltspice' },
+        {
+          label: fr ? 'Analyse de circuits' : 'Circuit Analysis',
+          icon: 'circuit',
+        },
+        { label: fr ? 'Logique numérique' : 'Digital Logic', icon: 'digital' },
+        { label: 'Altium', icon: 'altium' },
+        { label: 'KiCad', icon: 'kicad' },
+      ],
+    },
+    {
+      name: fr ? 'Logiciels' : 'Software',
+      skills: [
+        { label: 'Python', icon: 'python' },
+        { label: 'C++', icon: 'cpp' },
+        { label: 'C#', icon: 'csharp' },
+        { label: 'JavaScript', icon: 'javascript' },
+        { label: 'HTML/CSS', icon: 'htmlcss' },
+        { label: 'React', icon: 'react' },
+        { label: 'Unity', icon: 'unity' },
+        { label: 'Git', icon: 'git' },
+      ],
+    },
+    {
+      name: fr ? 'Données et automatisation' : 'Data & Automation',
+      skills: [
+        { label: 'MATLAB', icon: 'matlab' },
+        { label: 'Excel', icon: 'excel' },
+        { label: fr ? 'Acquisition de données' : 'Data Logging', icon: 'log' },
+        {
+          label: fr ? 'Traitement de fichiers CSV' : 'CSV Processing',
+          icon: 'csv',
+        },
+        { label: fr ? 'Tracé de graphiques' : 'Plotting', icon: 'plot' },
+      ],
+    },
+  ];
+}
+
+export const profileByLanguage = {
+  en: createProfile(false),
+  fr: createProfile(true),
+};
+export const educationByLanguage = {
+  en: createEducation(false),
+  fr: createEducation(true),
+};
+export const skillsByLanguage = {
+  en: createSkillGroups(false),
+  fr: createSkillGroups(true),
+};

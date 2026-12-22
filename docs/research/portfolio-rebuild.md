@@ -20,7 +20,7 @@ The deployed site's JavaScript data was read in the browser and cross-checked ag
 
 ### Profile and background
 
-- Electrical Engineering student with a computer science background; interests include energy systems, automation, embedded systems, and electronics.
+- Electrical Engineering student with a computer science background; interests include embedded systems, automation, embedded systems, and electronics.
 - Concordia University, Electrical Engineering (Co-op), 2025–present, as stated on the old site.
 - Collège Lionel-Groulx, DEC in Computer Science and Mathematics, 2023–2025.
 

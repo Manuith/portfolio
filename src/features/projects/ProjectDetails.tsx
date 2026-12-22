@@ -3,6 +3,7 @@ import { Modal } from '../../components/Modal';
 import { ProjectMetadata } from '../../components/ProjectMetadata';
 import { TagList } from '../../components/TagList';
 import type { Project } from '../../data/projects';
+import { useCopy } from '../../language';
 import { sections } from '../../sections';
 import { Gallery } from './Gallery';
 
@@ -13,6 +14,7 @@ export function ProjectDetails({
   project: Project;
   onClose?: (() => void) | undefined;
 }) {
+  const copy = useCopy();
   const titleId = useId();
   const Heading = onClose ? 'h2' : 'h1';
   const summary = <p className="project-detail-summary">{project.summary}</p>;
@@ -20,7 +22,7 @@ export function ProjectDetails({
     <article className="container project-detail" aria-labelledby={titleId}>
       {!onClose && (
         <a className="back-link" href={'#' + sections.projects.id}>
-          <span aria-hidden="true">←</span> All projects
+          <span aria-hidden="true">←</span> {copy.allProjects}
         </a>
       )}
 
@@ -32,7 +34,7 @@ export function ProjectDetails({
           <button
             className="icon-button"
             type="button"
-            aria-label="Close project"
+            aria-label={copy.closeProject}
             onClick={onClose}
           >
             <span aria-hidden="true">×</span>
@@ -51,7 +53,7 @@ export function ProjectDetails({
           {project.highlights.length > 0 && (
             <section aria-labelledby="highlights-heading">
               <h2 className="group-heading" id="highlights-heading">
-                Project highlights
+                {copy.highlights}
               </h2>
               <ul className="project-highlights">
                 {project.highlights.map((highlight) => (
@@ -63,7 +65,7 @@ export function ProjectDetails({
           {project.stack.length > 0 && (
             <section aria-labelledby="stack-heading">
               <h2 className="group-heading" id="stack-heading">
-                Tools &amp; methods
+                {copy.tools}
               </h2>
               <TagList items={project.stack} />
             </section>

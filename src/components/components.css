@@ -52,6 +52,10 @@
   text-decoration: none;
 }
 
+.language-switch {
+  font-size: var(--text-small);
+}
+
 .site-nav a:hover,
 .site-brand:hover {
   color: var(--color-action);
