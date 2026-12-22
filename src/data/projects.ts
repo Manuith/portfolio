@@ -1,4 +1,4 @@
-// Source: the original portfolio content snapshot.
+// Sources: the original portfolio content snapshot and the electronics design images.
 export interface ProjectImage {
   src: string;
   kind: 'photo' | 'screenshot' | 'schematic';
@@ -10,8 +10,8 @@ export interface ProjectImage {
 export interface Project {
   slug: string;
   name: string;
-  role: string;
   status: string;
+  timeline: string;
   stack: readonly string[];
   summary: string;
   highlights: readonly string[];
@@ -20,10 +20,68 @@ export interface Project {
 
 export const projects: readonly Project[] = [
   {
+    slug: 'space-rover-subsystem',
+    name: 'Space Concordia Mars Rover Subsystem',
+    status: 'In Progress',
+    timeline: 'September 2026 – Present',
+    stack: ['KiCad', 'STM32', 'CAN Bus'],
+    summary:
+      'Status indicator board for the Space Concordia Mars Rover Subsystem with STM32 control, CAN communication, and onboard power regulation.',
+    highlights: [
+      'The power circuit includes an input eFuse, a buck converter, and a 3.3 V regulator.',
+      'An ST-LINK connector provides access to the STM32 programming and debug interface.',
+    ],
+    images: [
+      {
+        label: '3D PCB View',
+        note: 'Top-down render of the status indicator board in KiCad.',
+        src: 'assets/images/projects/scrb_rover_pcb_3d_view.png',
+        kind: 'screenshot',
+        alt: 'Circular PCB render with a center cutout, four mounting holes, and populated components',
+      },
+      {
+        label: 'Circuit Schematic',
+        note: 'Status indicator circuit with power, communication, and programming blocks.',
+        src: 'assets/images/projects/scrb_rover_schematic.png',
+        kind: 'schematic',
+        alt: 'KiCad schematic showing the STM32, CAN transceiver, status LEDs, and power regulation circuits',
+      },
+      {
+        label: 'PCB Editor View',
+        note: 'Component placement and net connections in the KiCad PCB editor.',
+        src: 'assets/images/projects/scrb_rover_pcb_edit_view.png',
+        kind: 'screenshot',
+        alt: 'PCB editor view showing component footprints and their connections around the circular board',
+      },
+    ],
+  },
+  {
+    slug: 'can-bus-node',
+    name: 'CAN Bus Node',
+    status: 'Completed',
+    timeline: 'May 2026 – June 2026',
+    stack: ['KiCad', 'STM32', 'CAN Bus'],
+    summary:
+      'Designed a CAN bus node schematic with an STM32 microcontroller, an MCP25625 CAN controller and transceiver, and a status LED.',
+    highlights: [
+      'Connected the STM32 to the MCP25625 over SPI.',
+      'Included 120 Ω CAN bus termination, protection on the CAN lines, and onboard 3.3 V regulation.',
+    ],
+    images: [
+      {
+        label: 'CAN Bus Node Schematic',
+        note: 'Circuit schematic showing the CAN interface, STM32, status LED, and power regulation.',
+        src: 'assets/images/projects/scrb_intro_task.png',
+        kind: 'schematic',
+        alt: 'CAN bus node schematic with an MCP25625, an STM32, and a 3.3 V regulator',
+      },
+    ],
+  },
+  {
     slug: 'mini-wind-energy-harvester',
     name: 'Mini Wind Energy Harvester',
-    role: 'Prototype V1',
-    status: 'In progress',
+    status: 'Completed',
+    timeline: 'April 2026 – May 2026',
     stack: ['Arduino', 'Python', 'Excel', 'Energy Systems'],
     summary:
       'Built a small-scale wind energy prototype with a brushed DC generator and Arduino monitoring to study how electrical load affects generator output.',
@@ -53,8 +111,8 @@ export const projects: readonly Project[] = [
   {
     slug: 'dream-game-rpg',
     name: 'Dream Game RPG',
-    role: 'Team Project',
     status: 'Completed',
+    timeline: 'January 2025 – May 2025',
     stack: ['Unity', 'C#', 'Animation', 'Gameplay'],
     summary:
       'Collaborated on a Unity game prototype, contributing gameplay systems, procedural movement logic, and real-time combat behavior.',
@@ -84,36 +142,6 @@ export const projects: readonly Project[] = [
         src: 'assets/images/projects/state_machine.png',
         kind: 'schematic',
         alt: 'State machine diagram for the game’s combat behavior',
-      },
-    ],
-  },
-  {
-    slug: 'ee-lab-simulation',
-    name: 'EE Lab & Simulation',
-    role: 'Lab work',
-    status: 'Completed',
-    stack: ['LTspice', 'Circuit Analysis', 'AC Circuits', 'Op-Amps'],
-    summary:
-      'Compared circuit theory, LTspice simulation, and oscilloscope measurements while studying AC circuits, op-amps, and transient response.',
-    highlights: [
-      'KCL, KVL, Thevenin/Norton equivalents, impedance analysis, and phasors.',
-      'Interpretation of voltage, current, gain, and frequency response.',
-      'Comparison of theory, simulation, and measurement behavior.',
-    ],
-    images: [
-      {
-        label: 'LTspice Circuit',
-        note: 'Circuit simulation schematic used for EE lab analysis.',
-        src: 'assets/images/projects/LTSpice_circuit.png',
-        kind: 'schematic',
-        alt: 'Circuit schematic captured in LTspice',
-      },
-      {
-        label: 'Oscilloscope Result',
-        note: 'Measured waveform captured during circuit validation.',
-        src: 'assets/images/projects/oscilloscope.jpeg',
-        kind: 'photo',
-        alt: 'Oscilloscope screen displaying the measured circuit waveform',
       },
     ],
   },

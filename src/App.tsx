@@ -69,7 +69,9 @@ export default function App() {
       </a>
       <SiteHeader name={profile.name} />
       <main ref={main} id="main-content" tabIndex={-1}>
-        {(!project || showOverlay) && <PortfolioHome />}
+        {(!project || showOverlay) && (
+          <PortfolioHome modalOpen={Boolean(project && showOverlay)} />
+        )}
         {project && (
           <ProjectDetails
             key={project.slug}

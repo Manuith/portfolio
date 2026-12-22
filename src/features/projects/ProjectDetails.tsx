@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { Modal } from '../../components/Modal';
+import { ProjectMetadata } from '../../components/ProjectMetadata';
 import { TagList } from '../../components/TagList';
 import type { Project } from '../../data/projects';
 import { sections } from '../../sections';
@@ -24,15 +25,12 @@ export function ProjectDetails({
       )}
 
       <header className="project-detail-header">
-        <p className="type-meta project-meta">
-          {project.role} <span aria-hidden="true">·</span> {project.status}
-        </p>
         <Heading id={titleId} className="project-detail-title">
           {project.name}
         </Heading>
         {onClose && (
           <button
-            className="icon-button project-dialog-close"
+            className="icon-button"
             type="button"
             aria-label="Close project"
             onClick={onClose}
@@ -40,6 +38,7 @@ export function ProjectDetails({
             <span aria-hidden="true">×</span>
           </button>
         )}
+        <ProjectMetadata project={project} />
         {!onClose && summary}
       </header>
 

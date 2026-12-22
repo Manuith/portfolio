@@ -1,7 +1,6 @@
 import { assetUrl } from '../../assetUrl';
 import { Icon } from '../../components/Icon';
 import { PageSection } from '../../components/PageSection';
-import { ProjectCard } from '../../components/ProjectCard';
 import { TagList } from '../../components/TagList';
 import { Timeline } from '../../components/Timeline';
 import {
@@ -12,9 +11,9 @@ import {
 } from '../../data/profile';
 import { projects } from '../../data/projects';
 import { sections } from '../../sections';
-import { projectHref } from '../projects/projectHref';
+import { ProjectBelt } from './ProjectBelt';
 
-export function PortfolioHome() {
+export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
   return (
     <div className="container">
       <section className="intro" aria-labelledby="portfolio-title">
@@ -40,15 +39,7 @@ export function PortfolioHome() {
 
       <PageSection section={sections.projects}>
         {projects.length > 0 ? (
-          <div className="project-grid">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                href={projectHref(project.slug)}
-              />
-            ))}
-          </div>
+          <ProjectBelt modalOpen={modalOpen} />
         ) : (
           <p>No projects are listed yet.</p>
         )}

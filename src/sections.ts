@@ -1,7 +1,7 @@
 export const sections = {
   projects: {
     id: 'projects',
-    title: 'Selected projects',
+    title: 'Projects',
     navLabel: 'Projects',
   },
   background: { id: 'background', title: 'Background', navLabel: 'Background' },

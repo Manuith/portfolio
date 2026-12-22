@@ -59,10 +59,15 @@ html:has(.project-dialog[open]) {
   position: sticky;
   z-index: 1;
   inset-block-start: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   margin: 0;
   padding: var(--space-5) var(--space-6);
-  padding-inline-end: calc(var(--space-6) * 2 + var(--control-size));
   background: var(--color-surface);
+}
+
+.project-dialog .project-meta {
+  grid-column: 1 / -1;
 }
 
 .project-dialog .project-detail-title {
@@ -79,12 +84,6 @@ html:has(.project-dialog[open]) {
 
 .project-dialog .gallery-preview .project-media {
   object-fit: contain;
-}
-
-.project-dialog-close {
-  position: absolute;
-  inset-block-start: var(--space-5);
-  inset-inline-end: var(--space-6);
 }
 
 .project-detail-grid {
@@ -218,14 +217,5 @@ html:has(.project-dialog[open]) {
   .project-dialog .project-detail-header,
   .project-dialog .project-detail-grid {
     padding: var(--space-4);
-  }
-
-  .project-dialog .project-detail-header {
-    padding-inline-end: calc(var(--space-4) * 2 + var(--control-size));
-  }
-
-  .project-dialog-close {
-    inset-block-start: var(--space-4);
-    inset-inline-end: var(--space-4);
   }
 }
