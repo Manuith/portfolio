@@ -5,7 +5,7 @@ import { TagList } from '../../components/TagList';
 import { Timeline } from '../../components/Timeline';
 import {
   education,
-  experience,
+  // experience,
   profile,
   skillGroups,
 } from '../../data/profile';
@@ -29,10 +29,10 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
             >
               View projects <span aria-hidden="true">↓</span>
             </a>
-            <a className="link-button" href="#resume">
+            {/* <a className="link-button" href="#resume">
               <Icon name="document" />
               Résumé
-            </a>
+            </a> */}
           </div>
         </div>
       </section>
@@ -51,10 +51,10 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
             <h3 className="group-heading">Education</h3>
             <Timeline entries={education} />
           </div>
-          <div>
+          {/* <div>
             <h3 className="group-heading">Experience</h3>
             <Timeline entries={experience} />
-          </div>
+          </div> */}
         </div>
       </PageSection>
 
@@ -82,7 +82,7 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
               ))}
             </div>
           </div>
-          <div id="resume" tabIndex={-1} className="resume">
+          {/* <div id="resume" tabIndex={-1} className="resume">
             <h3 className="group-heading">Résumé</h3>
             <div className="link-group">
               {profile.resumes.map(({ label, path }) => (
@@ -97,7 +97,7 @@ export function PortfolioHome({ modalOpen }: { modalOpen: boolean }) {
                 </a>
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
       </PageSection>
     </div>

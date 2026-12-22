@@ -82,7 +82,7 @@ export const projects: readonly Project[] = [
     name: 'Mini Wind Energy Harvester',
     status: 'Completed',
     timeline: 'April 2026 – May 2026',
-    stack: ['Arduino', 'Python', 'Excel', 'Energy Systems'],
+    stack: ['Arduino', 'Python', 'Excel', 'Embedded Systems'],
     summary:
       'Built a small-scale wind energy prototype with a brushed DC generator and Arduino monitoring to study how electrical load affects generator output.',
     highlights: [

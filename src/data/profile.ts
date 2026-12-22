@@ -13,7 +13,7 @@ interface SkillGroup {
 export const profile = {
   name: 'Manith Chhun',
   introduction:
-    'I study electrical engineering at Concordia University, with a background in computer science. I build projects in energy systems, electronics, and software.',
+    'I study electrical engineering at Concordia University and build projects in energy systems, electronics, and software.',
   contact: [
     { label: 'Email', href: 'mailto:chhunsmanith@gmail.com', icon: 'mail' },
     { label: 'GitHub', href: 'https://github.com/Manuith', icon: 'github' },

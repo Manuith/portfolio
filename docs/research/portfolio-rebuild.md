@@ -23,7 +23,7 @@ The deployed site's JavaScript data was read in the browser and cross-checked ag
 - Electrical Engineering student with a computer science background; interests include energy systems, automation, embedded systems, and electronics.
 - Concordia University, Electrical Engineering (Co-op), 2025–present, as stated on the old site.
 - Collège Lionel-Groulx, DEC in Computer Science and Mathematics, 2023–2025.
-- Ecko Unltd, Sales Associate, Rosemere, QC, 2022–2023.
+<!-- - Ecko Unltd, Sales Associate, Rosemere, QC, 2022–2023. -->
 - GitHub: <https://github.com/Manuith>.
 - LinkedIn: <https://www.linkedin.com/in/manith-chhun-14bba4258/>.
 - Email: <mailto:chhunsmanith@gmail.com>.
